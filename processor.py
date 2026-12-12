@@ -1,5 +1,6 @@
 from PIL import Image
 import pandas as pd
+import huffman
 
 character_set = [
 	# 0-94: printable 7-bit ascii (codes 32-127 - 1 yang \\)
@@ -31,26 +32,25 @@ character_set = [
 
 def build_cipher(message):
     message_binary = []
-    if message: # 7 bit per karakter, dipotong 3 bit per piksel (3-3-1, sisa bit nyambung ke piksel berikutnya)
-        bits = ""
-        for i in message:
-            bits += format(character_set.index(i), '07b')
+    if message: # plaintext di-tokenize lalu dikompres huffman, dipotong 3 bit per piksel
+        bits = huffman.encode(message, character_set)
         for i in range(0, len(bits), 3):
             message_binary.append(bits[i:i+3].ljust(3, '0'))
         print(message_binary)
     return message_binary
 
-def extract(message_binary, bit_count):
+def extract(message_binary):
     message = ""
     lsb = ""
-    if message_binary: # 7 bit per karakter, diambil 3 bit lsb per piksel
+    if message_binary: # 3 bit lsb per piksel, didekode huffman
         for i in message_binary:
             for j in i:
                 for k in j:
                     lsb += k[-1]
-        for i in range(0, bit_count - 6, 7):
-            j = int(lsb[i:i+7], 2)
-            message += character_set[j]
+        try:
+            message = huffman.decode(lsb, character_set)
+        except ValueError:
+            message = ""
         with open("output/decrypt.txt", "w") as file:
             file.write(message)
 
@@ -63,6 +63,9 @@ def build_csv(plaintext, ciphertext):
 def process(path, message=[[]]):
 	img = Image.open(path).convert('RGB')
 	x, y = img.size
+
+	if len(message) > x * y:
+		raise ValueError("pesan terlalu panjang untuk gambar ini")
 
 	pixel_map = img.load()
 	plaintext_arr = [[[] for _ in range(x)] for _ in range(y)]
@@ -115,4 +118,4 @@ def process(path, message=[[]]):
 			ciphertext_arr[i][j].append(format(b, '08b'))
    
 	build_csv(plaintext_arr, ciphertext_arr)
-	extract(ciphertext_arr, len(message) * 3)
+	extract(ciphertext_arr)
