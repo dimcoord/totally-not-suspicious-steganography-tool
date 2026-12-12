@@ -1,5 +1,6 @@
 import os
 import processor
+import analysis
 from flask import Flask, request, render_template
 
 app = Flask(__name__)    
@@ -23,6 +24,7 @@ def home():
 			file.save(path)
 			# processor.process(path)
 			processor.process(path, processor.build_cipher(message))
+			analysis.analyze(path)
 			return render_template("index.html")
 			# plaintext, ciphertext = processor.process(path)
 			# return render_template("index.html", ptxt=plaintext, ctxt=ciphertext)
