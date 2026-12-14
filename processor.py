@@ -3,18 +3,16 @@ import pandas as pd
 import huffman
 
 character_set = [
-	# 0-94: printable 7-bit ascii (codes 32-127 - 1 yang \\)
 	" ", "!", "\"", "#", "$", "%", "&", "'", "(", ")", "*", "+", ",", "-", ".", "/",
 	"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ":", ";", "<", "=", ">", "?",
 	"@", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O",
-	"P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "[", "]", "^", "_",
+	"P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "[", "\\", "]", "^", "_",
 	"`", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o",
 	"p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "{", "|", "}", "~",
-	# 95-127: 34 kata singkat bahasa Indonesia pengganti kode 0-31 dan 127 + 1
 	"yg", "gak", "aja", "bgt", "udah", "blm", "gimana", "makasih", "oke", "sih",
 	"dong", "nih", "tuh", "kan", "deh", "lah", "gue", "lo", "wkwk", "hehe",
 	"kak", "mas", "bang", "mau", "bisa", "lagi", "nanti", "sekarang", "kita",
-	"aku", "kamu", "mereka", "sama", "hai"
+	"aku", "kamu", "mereka"
 ]
 
 # cipher_key = [
