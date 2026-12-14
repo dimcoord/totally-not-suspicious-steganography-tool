@@ -18,6 +18,7 @@ def home():
 	if request.method == 'POST':
 		file = request.files['file']
 		message = request.form.get('message')
+		mode = request.form.get('mode')
 		if file and allowed_file(file.filename):
 			filename = file.filename
 			path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
@@ -25,7 +26,11 @@ def home():
 			# processor.process(path)
 			processor.process(path, processor.build_cipher(message))
 			analysis.analyze(path)
-			return render_template("index.html")
+			if mode == 'decrypt':
+				with open('output/decrypt.txt', encoding='utf-8') as result_file:
+					decrypted_message = result_file.read()
+				return render_template('index.html', mode=mode, decrypted_message=decrypted_message)
+			return render_template('index.html', mode=mode)
 			# plaintext, ciphertext = processor.process(path)
 			# return render_template("index.html", ptxt=plaintext, ctxt=ciphertext)
 		else:

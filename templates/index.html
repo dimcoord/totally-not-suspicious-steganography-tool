@@ -1,73 +1,50 @@
 <!doctype html>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
-<style>
-	.comic-neue-light {
-	font-family: "Comic Neue", cursive;
-	font-weight: 300;
-	font-style: normal;
-	}
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peningkatan Kualitas Citra Steganografi LSB dengan Huffman</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <h1>Peningkatan Kualitas Citra Steganografi LSB Menggunakan Kompresi Huffman Berbasis Custom 7-Bit Character Set untuk Pesan Instan</h1>
+      <p>Sisipkan pesan ke dalam gambar, atau unggah gambar untuk membaca pesan tersembunyi.</p>
+    </header>
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Mulai di sini</h2>
+      <div class="mode-picker">
+        <input id="mode-encrypt" type="radio" name="mode" {% if mode != 'decrypt' %}checked{% endif %}>
+        <label for="mode-encrypt">Encrypt</label>
+        <input id="mode-decrypt" type="radio" name="mode" {% if mode == 'decrypt' %}checked{% endif %}>
+        <label for="mode-decrypt">Decrypt</label>
 
-	.comic-neue-regular {
-	font-family: "Comic Neue", cursive;
-	font-weight: 400;
-	font-style: normal;
-	}
+        <form class="encrypt-form" method="POST" action="/" enctype="multipart/form-data">
+          <input type="hidden" name="mode" value="encrypt">
+          <p class="hint">Pilih gambar dan tulis pesan yang ingin disisipkan.</p>
+          <label for="encrypt-file">Gambar</label>
+          <input id="encrypt-file" type="file" name="file" accept="image/*" required>
+          <label for="message">Pesan tersembunyi</label>
+          <input id="message" type="text" name="message" placeholder="Tulis pesan yang ingin disisipkan" required>
+          <button type="submit">Encrypt gambar</button>
+        </form>
 
-	.comic-neue-bold {
-	font-family: "Comic Neue", cursive;
-	font-weight: 700;
-	font-style: normal;
-	}
-
-	.comic-neue-light-italic {
-	font-family: "Comic Neue", cursive;
-	font-weight: 300;
-	font-style: italic;
-	}
-
-	.comic-neue-regular-italic {
-	font-family: "Comic Neue", cursive;
-	font-weight: 400;
-	font-style: italic;
-	}
-
-	.comic-neue-bold-italic {
-	font-family: "Comic Neue", cursive;
-	font-weight: 700;
-	font-style: italic;
-	}
-
-	* {
-		font-family: "Comic Neue", cursive;
-	}
-	
-	h1 {
-  display: inline-block;
-  font-size: 48px;
-  font-weight: bold;
-  transition: transform 0.8s ease;
-}
-
-h1:hover {
-  transform: rotateZ(360deg);
-}
-</style>
-<title>tool untuk tugas steganografi yang sangat tidak mencurigakan yang dibuat oleh kelompok 2 tanpa ai</title>
-<h1>tool untuk tugas steganografi yang sangat tidak mencurigakan</h1>
-<p>dibuat oleh kelompok 2 pake flask dan python</p>
-<div style="display: flex;">
-  <!-- <p>gak pake AI sorry ye</p> -->
-  <!-- <img src="https://awsimages.detik.net.id/community/media/visual/2023/12/12/potret-lucu-prabowo-dari-joget-hingga-melet-melet-di-debat-perdana-3_169.jpeg?w=700&q=90" style="width: 200px; height: auto; margin-left: 20px;"> -->
-</div>
-
-<h3>upload gambar dan pesan yang mau disisipkan di sini</h3>
-<p>...atau kosongin aja pesannya kalo cuma mau dekripsi</p>
-
-<form method="POST" action="/" enctype="multipart/form-data">
-  <input type="file" name="file">
-  <input type="text" name="message" placeholder="masukkan pesan tersembunyi di sini">
-  <input type="submit" value="Upload">
-</form>
-
+        <form class="decrypt-form" method="POST" action="/" enctype="multipart/form-data">
+          <input type="hidden" name="mode" value="decrypt">
+          <p class="hint">Unggah gambar untuk membaca pesan tersembunyi.</p>
+          <label for="decrypt-file">Gambar</label>
+          <input id="decrypt-file" type="file" name="file" accept="image/*" required>
+          <button type="submit">Decrypt gambar</button>
+        </form>
+      </div>
+      {% if mode == 'decrypt' %}
+      <div class="result" role="status">
+        <h3>Hasil decrypt</h3>
+        <p>{{ decrypted_message if decrypted_message else 'Tidak ada pesan yang terbaca dari gambar ini.' }}</p>
+      </div>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>
